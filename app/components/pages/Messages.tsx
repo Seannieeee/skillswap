@@ -1,8 +1,9 @@
-"use client";
-
 import React, { useState } from 'react';
 import { Search, Send, MoreVertical, Paperclip } from 'lucide-react';
 import { useAuthContext } from '@/lib/context/AuthContext';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 interface Message {
   id: number;
@@ -124,12 +125,12 @@ const Messages = () => {
           <div className="p-3 lg:p-4 border-b border-gray-100">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-              <input
+              <Input
                 type="text"
                 placeholder="Search conversations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                className="w-full pl-10"
               />
             </div>
           </div>
@@ -160,9 +161,9 @@ const Messages = () => {
                   <div className="flex items-center justify-between">
                     <p className="text-sm text-gray-600 truncate">{conv.lastMessage}</p>
                     {conv.unread > 0 && (
-                      <span className="bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0 ml-2">
+                      <Badge variant="primary" size="sm">
                         {conv.unread}
-                      </span>
+                      </Badge>
                     )}
                   </div>
                 </div>
@@ -190,9 +191,9 @@ const Messages = () => {
                   <p className="text-xs text-gray-500">{currentConversation.online ? 'Online' : 'Offline'}</p>
                 </div>
               </div>
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <MoreVertical size={20} className="text-gray-600" />
-              </button>
+              <Button variant="ghost" size="sm">
+                <MoreVertical size={20} />
+              </Button>
             </div>
           )}
 
@@ -224,9 +225,9 @@ const Messages = () => {
           {/* Message Input */}
           <div className="p-3 lg:p-4 border-t border-gray-100">
             <div className="flex items-end gap-2">
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors flex-shrink-0 hidden sm:block">
-                <Paperclip size={20} className="text-gray-600" />
-              </button>
+              <Button variant="ghost" size="sm" className="flex-shrink-0 hidden sm:flex">
+                <Paperclip size={20} />
+              </Button>
               <div className="flex-1">
                 <textarea
                   value={messageText}
@@ -242,17 +243,15 @@ const Messages = () => {
                   className="w-full px-3 py-2 lg:px-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none text-sm"
                 />
               </div>
-              <button
+              <Button
                 onClick={handleSendMessage}
                 disabled={!messageText.trim()}
-                className={`p-2.5 lg:p-3 rounded-xl transition-all flex-shrink-0 ${
-                  messageText.trim()
-                    ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white hover:shadow-lg'
-                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                }`}
+                variant="primary"
+                size="sm"
+                className="flex-shrink-0"
               >
                 <Send size={18} className="lg:w-5 lg:h-5" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>

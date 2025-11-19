@@ -5,6 +5,8 @@ import { LogOut, AlertTriangle } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
+import { Button } from "../../components/ui/button";
+import { Card } from "../../components/ui/card";
 
 interface LogoutProps {
   onNavigate: (page: string) => void;
@@ -17,20 +19,19 @@ const Logout: React.FC<LogoutProps> = ({ onNavigate }) => {
     try {
       await signOut(auth);
       console.log("✅ User logged out successfully");
-      router.push("/login"); // Redirect to login page
+      router.push("/login");
     } catch (error) {
       console.error("❌ Error logging out:", error);
     }
   };
 
   const handleCancel = () => {
-    // Navigate back to home instead of using router.back()
     onNavigate("home");
   };
 
   return (
     <div className="flex items-center justify-center min-h-[60vh] bg-gray-50">
-      <div className="bg-white rounded-2xl border border-gray-100 p-8 max-w-md w-full shadow-lg">
+      <Card className="p-8 max-w-md w-full shadow-lg">
         <div className="flex justify-center mb-6">
           <div className="bg-red-100 p-4 rounded-full">
             <AlertTriangle size={48} className="text-red-600" />
@@ -45,19 +46,21 @@ const Logout: React.FC<LogoutProps> = ({ onNavigate }) => {
         </p>
 
         <div className="space-y-3">
-          <button
+          <Button
+            variant="danger"
+            className="w-full"
+            icon={<LogOut size={20} />}
             onClick={handleLogout}
-            className="w-full bg-red-600 text-white font-semibold py-3 rounded-xl hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
           >
-            <LogOut size={20} />
             Yes, Logout
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            className="w-full"
             onClick={handleCancel}
-            className="w-full bg-gray-100 text-gray-900 font-semibold py-3 rounded-xl hover:bg-gray-200 transition-colors"
           >
             Cancel
-          </button>
+          </Button>
         </div>
 
         <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
@@ -65,7 +68,7 @@ const Logout: React.FC<LogoutProps> = ({ onNavigate }) => {
             <strong>Note:</strong> You will need to log in again to access your account.
           </p>
         </div>
-      </div>
+      </Card>
     </div>
   );
 };
