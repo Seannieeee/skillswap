@@ -51,3 +51,4 @@ export const SUCCESS_MESSAGES = {
   MESSAGE_SENT: 'Message sent successfully!',
   PROFILE_UPDATED: 'Profile updated successfully!',
 } as const;
+

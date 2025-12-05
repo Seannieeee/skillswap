@@ -1,11 +1,25 @@
-import { ApiResponse } from '../interfaces';
+// ============================================
+// FILE 5: lib/services/api.service.ts (UPDATED)
+// ============================================
+import type { ApiResponse } from '../interfaces';
 import { API_ENDPOINTS, ERROR_MESSAGES } from '../constants';
 
 class ApiService {
   private baseURL: string;
 
   constructor() {
-    this.baseURL = API_ENDPOINTS.BASE_URL;
+    this.baseURL = process.env.NEXT_PUBLIC_API_URL || API_ENDPOINTS.BASE_URL;
+  }
+
+  /**
+   * Get auth token from cookie (client-side)
+   */
+  private getAuthToken(): string | null {
+    if (typeof document === 'undefined') return null;
+    
+    const cookies = document.cookie.split(';');
+    const authCookie = cookies.find(c => c.trim().startsWith('auth-token='));
+    return authCookie ? authCookie.split('=')[1] : null;
   }
 
   /**
@@ -16,9 +30,12 @@ class ApiService {
     options?: RequestInit
   ): Promise<ApiResponse<T>> {
     try {
+      const token = this.getAuthToken();
+      
       const response = await fetch(`${this.baseURL}${endpoint}`, {
         headers: {
           'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` }),
           ...options?.headers,
         },
         ...options,
